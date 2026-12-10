@@ -403,6 +403,22 @@ input:focus,select:focus,textarea:focus{border-color:rgba(255,213,146,.75);box-s
 .cta-band h3{font-size:clamp(1.7rem,2.9vw,2.6rem);max-width:15ch}
 .cta-band p{color:rgba(247,242,232,.86);max-width:58ch;line-height:1.7;margin-top:10px}
 
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.faq-item{border-radius:22px;border:1px solid var(--line);background:rgba(247,242,232,.04);overflow:hidden;transition:var(--rv),border-color .3s,background .3s}
+.faq-item[open]{border-color:rgba(255,213,146,.28);background:rgba(247,242,232,.065)}
+.faq-item summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 26px;cursor:pointer;font-family:var(--font-display);font-weight:700;font-size:1.08rem;letter-spacing:-.02em;list-style:none;user-select:none;transition:color .25s}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::marker{display:none;content:""}
+.faq-item summary:hover{color:var(--brass-light)}
+.faq-icon{position:relative;width:28px;height:28px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);transition:transform .5s var(--ease),border-color .3s}
+.faq-icon::before,.faq-icon::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:var(--brass-light);border-radius:2px;transition:transform .4s var(--ease)}
+.faq-icon::after{transform:rotate(90deg)}
+.faq-item[open] .faq-icon{transform:rotate(45deg);border-color:var(--brass)}
+.faq-body{padding:0 26px 24px}
+.faq-body p{color:var(--muted);line-height:1.76;font-size:1rem;max-width:60ch}
+@media (max-width:720px){.faq-grid{grid-template-columns:1fr}.faq-item summary{padding:18px 20px;font-size:1rem}.faq-body{padding:0 20px 20px}}
+
 /* ---------- footer ---------- */
 footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(--line-soft);background:rgba(2,5,8,.9);overflow:hidden}
 .foot-mark{font-family:var(--font-display);font-weight:900;font-size:min(8.2vw,8.4rem);line-height:.95;letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap;text-align:center;color:rgba(247,242,232,.09);margin:0 0 34px;user-select:none}
@@ -517,6 +533,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
       <a href="#process" data-sec="process">Process</a>
       <a href="#contact" data-sec="contact">Contact</a>
       <a href="#about" data-sec="about">About</a>
+      <a href="#faq" data-sec="faq">FAQ</a>
     </nav>
 
     <div class="hdr-right">
@@ -538,6 +555,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
   <a href="#process" style="--i:3">Process</a>
   <a href="#contact" style="--i:4">Contact</a>
   <a href="#about" style="--i:5">About</a>
+  <a href="#faq" style="--i:6">FAQ</a>
   <div class="mm-foot">(803) 920-5349 &middot; Hilton Head Island, SC</div>
 </div>
 
@@ -548,6 +566,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
   <a href="#process" data-sec="process"><span>Flight plan</span><i></i></a>
   <a href="#contact" data-sec="contact"><span>Contact</span><i></i></a>
   <a href="#about" data-sec="about"><span>About</span><i></i></a>
+  <a href="#faq" data-sec="faq"><span>FAQ</span><i></i></a>
 </nav>
 
 <div class="hud" id="hud" aria-hidden="true" title="Scroll altitude. The FAA ceiling for small drones is 400 ft.">
@@ -702,7 +721,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
 
       <article class="work-card fx tilt reveal" data-delay="1">
         <div class="card-media"><div class="pz" data-pz>
-          <img src="liveevents.png" alt="Drone and aerial branding" width="1280" height="720" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <img src="liveevents.jpg" alt="Drone and aerial branding" width="1280" height="720" loading="lazy" decoding="async" onerror="this.style.display='none'">
           <video muted loop playsinline preload="none" data-src="assets/video/flight-lighthouse.mp4" aria-hidden="true" tabindex="-1"></video>
         </div></div>
         <div class="work-copy">
@@ -714,7 +733,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
 
       <article class="work-card fx tilt reveal" data-delay="2">
         <div class="card-media"><div class="pz" data-pz>
-          <img src="socialmediamanagement.png" alt="Social content and video ads" width="1280" height="720" loading="lazy" decoding="async" onerror="this.style.display='none'">
+          <img src="socialmediamanagement.jpg" alt="Social content and video ads" width="1280" height="720" loading="lazy" decoding="async" onerror="this.style.display='none'">
         </div></div>
         <div class="work-copy">
           <span class="tag"><span class="dot"></span>Capture 04 &mdash; Social / Ads</span>
@@ -871,6 +890,41 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
   </div>
 </section>
 
+<section id="faq" data-name="FAQ">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-kicker">Common Questions</span>
+      <h2>Everything you need to know <span class="grad">before we start.</span></h2>
+    </div>
+    <div class="faq-grid">
+      <details class="faq-item reveal" data-delay="1" open>
+        <summary><span>What areas do you serve?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>We&rsquo;re based on Hilton Head Island and serve the entire Lowcountry &mdash; Bluffton, Beaufort, Savannah, and anywhere within driving distance. For larger projects, we travel.</p></div>
+      </details>
+      <details class="faq-item reveal" data-delay="2">
+        <summary><span>How much does a project cost?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Projects typically range from $500 to $15,000+ depending on scope. A single listing video or reel package starts lower; a full brand content system with drone, video, reels, and ad assets is at the higher end. We&rsquo;ll give you a clear quote after understanding your goals.</p></div>
+      </details>
+      <details class="faq-item reveal" data-delay="1">
+        <summary><span>How long does a project take?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Most projects deliver within 5&ndash;10 business days from the shoot. Rush delivery is available. Real estate listing video can turn around in 48&ndash;72 hours.</p></div>
+      </details>
+      <details class="faq-item reveal" data-delay="2">
+        <summary><span>Are you FAA-licensed for drone?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>Yes. All aerial work is performed under a current FAA Part 107 Remote Pilot Certificate with full liability insurance. We handle airspace authorizations when required.</p></div>
+      </details>
+      <details class="faq-item reveal" data-delay="1">
+        <summary><span>What do I get at the end?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>You receive fully edited, export-ready files optimized for every platform you need &mdash; website, Instagram, Facebook, TikTok, YouTube, and paid ads. All files are yours to use with no licensing restrictions.</p></div>
+      </details>
+      <details class="faq-item reveal" data-delay="2">
+        <summary><span>Can you help with social media strategy?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-body"><p>We build content systems, not just individual videos. That includes platform-specific edits, posting strategy recommendations, and ad-ready creative designed to generate leads and bookings &mdash; not just views.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-mark" aria-hidden="true">Shot From <em>Above.</em></div>
@@ -1000,7 +1054,7 @@ footer{position:relative;z-index:1;padding:44px 0 30px;border-top:1px solid var(
     }
 
     /* ---------- sections, nav, waypoints ---------- */
-    var secIds = ['top', 'capabilities', 'work', 'process', 'contact', 'about'];
+    var secIds = ['top', 'capabilities', 'work', 'process', 'contact', 'about', 'faq'];
     var secEls = secIds.map(function (id) { return d.getElementById(id); });
     var secTops = [], activeIdx = -1;
     var navLinks = $$('nav.primary a'), railLinks = $$('#rail a'), navInd = $('#nav-ind');
